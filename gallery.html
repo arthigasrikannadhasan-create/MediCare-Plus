@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Plus · Gallery</title>
+  <!-- Bootstrap 5 + Icons + Google Font (Inter) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f6f9fc; transition: background 0.2s; }
+    .navbar-blur { background: rgba(10, 30, 45, 0.85) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .gallery-img { height: 220px; object-fit: cover; border-radius: 24px; transition: 0.3s; box-shadow: 0 8px 18px rgba(0,0,0,0.04); cursor: pointer; width: 100%; }
+    .gallery-img:hover { transform: scale(1.03); box-shadow: 0 16px 32px rgba(0,20,30,0.10); }
+    .back-to-top { position: fixed; bottom: 28px; right: 28px; background: #0b2a40; color: white; width: 52px; height: 52px; border-radius: 60px; border: none; font-size: 1.8rem; box-shadow: 0 12px 28px rgba(0,0,0,0.12); z-index: 999; transition: 0.2s; }
+    .back-to-top:hover { background: #1a4f6e; transform: scale(1.04); }
+    .theme-toggle { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: white; border-radius: 60px; padding: 6px 18px; font-weight: 500; transition: 0.2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,0.15); }
+    footer { background: #0b1e2b; border-top: 1px solid rgba(255,255,255,0.04); }
+    footer a { color: #b0cfe0; text-decoration: none; transition: 0.15s; }
+    footer a:hover { color: white; text-decoration: underline; }
+    [data-bs-theme="dark"] body { background: #111d28; color: #dde9f2; }
+    [data-bs-theme="dark"] .gallery-img { box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+    .navbar-nav .nav-link.active { font-weight: 600; color: #6ab0e6 !important; }
+    /* lightbox overlay */
+    .lightbox-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1050;
+      padding: 30px;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 24px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 3rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; transform: scale(1.1); }
+    /* appointment modal */
+    .modal-content { border-radius: 28px; border: none; }
+    .form-control, .form-select { border-radius: 16px; padding: 12px 18px; }
+    .form-control:focus, .form-select:focus { box-shadow: 0 0 0 3px rgba(11, 42, 64, 0.15); border-color: #0b2a40; }
+    /* category pills */
+    .category-pill {
+      background: #eaf1f8;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 2px solid transparent;
+    }
+    .category-pill:hover, .category-pill.active {
+      background: #0b2a40;
+      color: white;
+      border-color: #0b2a40;
+    }
+    [data-bs-theme="dark"] .category-pill {
+      background: #1c3140;
+      color: #dde9f2;
+    }
+    [data-bs-theme="dark"] .category-pill:hover,
+    [data-bs-theme="dark"] .category-pill.active {
+      background: #2a5a7a;
+      color: white;
+      border-color: #2a5a7a;
+    }
+    /* teleport link - with embedded feature badges */
+    .teleport-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b2a40;
+      text-decoration: none;
+      transition: 0.2s;
+      padding: 6px 16px 6px 12px;
+      border-radius: 40px;
+      background: rgba(11,42,64,0.07);
+      border: 1px solid rgba(11,42,64,0.1);
+      cursor: pointer;
+    }
+    .teleport-link:hover {
+      background: #0b2a40;
+      color: white;
+      transform: translateX(4px);
+      border-color: #0b2a40;
+    }
+    .teleport-link .feature-badge {
+      font-size: 0.6rem;
+      background: rgba(11,42,64,0.1);
+      padding: 2px 8px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    .teleport-link:hover .feature-badge {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+    [data-bs-theme="dark"] .teleport-link {
+      color: #8fc1e0;
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.08);
+    }
+    [data-bs-theme="dark"] .teleport-link:hover {
+      background: #2a5a7a;
+      color: white;
+      border-color: #2a5a7a;
+    }
+    .gallery-item-wrapper { position: relative; }
+    .teleport-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(11,42,64,0.85);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 4px 14px 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      z-index: 2;
+      letter-spacing: 0.3px;
+    }
+    [data-bs-theme="dark"] .teleport-badge { background: rgba(20,40,60,0.9); }
+    .feature-tag {
+      font-size: 0.7rem;
+      background: rgba(11,42,64,0.06);
+      padding: 2px 10px;
+      border-radius: 40px;
+      color: #1a4f6e;
+    }
+    [data-bs-theme="dark"] .feature-tag {
+      background: rgba(255,255,255,0.06);
+      color: #8fc1e0;
+    }
+    /* feature panel */
+    .feature-panel {
+      display: none;
+      background: white;
+      border-radius: 28px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.08);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .feature-panel.active {
+      display: block;
+      animation: fadeSlide 0.4s ease;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    [data-bs-theme="dark"] .feature-panel {
+      background: rgba(25, 40, 55, 0.9);
+      border-color: rgba(255,255,255,0.06);
+    }
+    .feature-panel .close-panel {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: #6b7f8f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .feature-panel .close-panel:hover { color: #0b2a40; transform: rotate(90deg); }
+    [data-bs-theme="dark"] .feature-panel .close-panel { color: #8fc1e0; }
+    [data-bs-theme="dark"] .feature-panel .close-panel:hover { color: white; }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-blur sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-heart-pulse-fill me-2 text-primary" style="color:#6ab0e6 !important;"></i>MediCare Plus
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-1"><button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-stars me-1"></i>Theme</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== GALLERY PAGE CONTENT ====== -->
+<section class="container my-5">
+  <div class="text-center mb-5">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2">visual stories</span>
+    <h2 class="fw-bold mt-2">Our Digital Gallery</h2>
+    <p class="text-secondary opacity-75" style="max-width: 600px; margin: 0 auto;">Explore our online platform — modern, clean, and designed for your digital experience. Click <strong>Teleport</strong> to dive into each feature.</p>
+  </div>
+
+  <!-- Category filter -->
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+    <span class="category-pill active" data-filter="all">All</span>
+    <span class="category-pill" data-filter="platform">Platform</span>
+    <span class="category-pill" data-filter="technology">Technology</span>
+    <span class="category-pill" data-filter="team">Team</span>
+    <span class="category-pill" data-filter="care">Care</span>
+  </div>
+
+  <div class="row g-4" id="galleryGrid">
+    <!-- 1. Digital Platform -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="platform" data-feature="platform">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/digital.jpg" class="gallery-img" alt="Digital Platform" data-full="images/digital.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Digital Platform</span><br /><span class="feature-tag">dashboard</span></div>
+        <span class="teleport-link" data-target="platform">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">unified view</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. Online Patient Portal -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="platform" data-feature="portal">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/onlineportal.jpg" class="gallery-img" alt="Online Portal" data-full="images/onlineportal.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Patient Portal</span><br /><span class="feature-tag">records</span></div>
+        <span class="teleport-link" data-target="portal">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">secure access</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 3. Digital Diagnostics -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="technology" data-feature="diagnostics">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/digitaldiagonastic.jpg" class="gallery-img" alt="Digital Diagnostics" data-full="images/digitaldiagonastic.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Digital Diagnostics</span><br /><span class="feature-tag">AI scans</span></div>
+        <span class="teleport-link" data-target="diagnostics">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">AI-powered</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 4. Smart Laboratory -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="technology" data-feature="lab">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/lab.jpg" class="gallery-img" alt="Smart Lab" data-full="images/lab.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Smart Lab</span><br /><span class="feature-tag">automation</span></div>
+        <span class="teleport-link" data-target="lab">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">automated</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 5. Expert Medical Team -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="team" data-feature="team">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/expert.jpg" class="gallery-img" alt="Expert Team" data-full="images/expert.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Expert Team</span><br /><span class="feature-tag">specialists</span></div>
+        <span class="teleport-link" data-target="team">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">collaborative</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 6. Care Coordination -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="team" data-feature="coordination">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/clinicintro.jpg" class="gallery-img" alt="Care Coordination" data-full="images/clinicintro.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Care Coordination</span><br /><span class="feature-tag">workflow</span></div>
+        <span class="teleport-link" data-target="coordination">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">streamlined</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 7. Patient-Centered Care -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="care" data-feature="pcc">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/patient.jpg" class="gallery-img" alt="Patient Centered Care" data-full="images/patient.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Patient-Centered Care</span><br /><span class="feature-tag">personalized</span></div>
+        <span class="teleport-link" data-target="pcc">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">personalized</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 8. Telehealth Services -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="care" data-feature="telehealth">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/telehealth.jpg" class="gallery-img" alt="Telehealth Services" data-full="images/telehealth.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Telehealth</span><br /><span class="feature-tag">virtual visits</span></div>
+        <span class="teleport-link" data-target="telehealth">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">virtual</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 9. Mobile App Interface -->
+    <div class="col-md-4 col-sm-6 gallery-item-wrapper" data-category="platform" data-feature="mobile">
+      <span class="teleport-badge"><i class="bi bi-box-arrow-up-right"></i> feature</span>
+      <img src="images/mobileapp.jpg" class="gallery-img" alt="Mobile App" data-full="images/mobileapp.jpg" />
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <div><span class="fw-semibold">Mobile App</span><br /><span class="feature-tag">on-the-go</span></div>
+        <span class="teleport-link" data-target="mobile">
+          <i class="bi bi-rocket-takeoff"></i> Teleport
+          <span class="feature-badge">mobile-first</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== FEATURE PANEL (Teleport Destination) ====== -->
+  <div id="featurePanel" class="feature-panel">
+    <button class="close-panel" id="closePanel">&times;</button>
+    <div id="featureContent">
+      <h4 class="fw-bold"><i class="bi bi-stars text-primary me-2"></i><span id="featureTitle">Feature</span></h4>
+      <p id="featureDescription" class="opacity-75">Details about this feature will appear here.</p>
+      <div id="featureDetails" class="mt-3">
+        <ul class="list-unstyled">
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> <span id="detail1">Feature detail 1</span></li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> <span id="detail2">Feature detail 2</span></li>
+          <li><i class="bi bi-check-circle-fill text-success me-2"></i> <span id="detail3">Feature detail 3</span></li>
+        </ul>
+      </div>
+      <a href="#" class="btn btn-dark rounded-pill px-4 mt-2" style="background:#0b2a40; border:none;" id="featureAction">Explore this feature →</a>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="text-center mt-5">
+    <p class="text-secondary">Explore more? <button class="btn btn-outline-dark rounded-pill px-4 py-2" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book a consultation</button></p>
+  </div>
+</section>
+
+<!-- ====== LIGHTBOX OVERLAY ====== -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="enlarged view" />
+</div>
+
+<!-- ====== APPOINTMENT MODAL (Form) ====== -->
+<div class="modal fade" id="appointmentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 p-md-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2 text-primary"></i>Book an Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="aptName" placeholder="John Doe" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control" id="aptEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" id="aptPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <select class="form-select" id="aptDept">
+              <option value="General Consultation">General Consultation</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Emergency Care">Emergency Care</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Preferred Date</label>
+            <input type="date" class="form-control" id="aptDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Additional Notes</label>
+            <textarea class="form-control" id="aptNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+          <div id="aptFeedback" class="mt-2"></div>
+          <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-2" style="background:#0b2a40; border:none;">
+            <i class="bi bi-check2-circle me-2"></i>Confirm Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold"><i class="bi bi-heart-pulse-fill text-primary me-2"></i>MediCare Plus</h5>
+        <p class="opacity-75">Caring for Life, Every Day</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <a href="#">Home</a><br /><a href="#">About</a><br /><a href="#">Services</a><br /><a href="#">Contact</a>
+      </div>
+      <div class="col-md-4">
+        <h6>Follow Us</h6>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+    <hr class="bg-secondary opacity-25" />
+    <p class="text-center opacity-50 small">© 2026 MediCare Plus Clinic. All rights reserved. <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ====== BACK TO TOP ====== -->
+<button class="back-to-top" id="backToTop"><i class="bi bi-chevron-up"></i></button>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    // BACK TO TOP
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 280 ? 'flex' : 'none'; });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // DARK/LIGHT TOGGLE
+    const toggleBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme') || 'light';
+    if (stored === 'dark') document.documentElement.setAttribute('data-bs-theme', 'dark');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+      toggleBtn.innerHTML = next === 'dark' ? '<i class="bi bi-sun me-1"></i>Theme' : '<i class="bi bi-moon-stars me-1"></i>Theme';
+    });
+
+    // LIGHTBOX
+    const overlay = document.getElementById('lightboxOverlay');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('lightboxClose');
+    const galleryImgs = document.querySelectorAll('.gallery-img');
+    galleryImgs.forEach(img => {
+      img.addEventListener('click', function() {
+        const fullSrc = this.getAttribute('data-full') || this.src;
+        lightboxImg.src = fullSrc;
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function closeLightbox() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    closeBtn.addEventListener('click', closeLightbox);
+    overlay.addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // CATEGORY FILTER
+    const pills = document.querySelectorAll('.category-pill');
+    const items = document.querySelectorAll('#galleryGrid .col-md-4');
+    pills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        pills.forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.getAttribute('data-filter');
+        items.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+        });
+        document.getElementById('featurePanel').classList.remove('active');
+      });
+    });
+
+    // ====== FEATURE DATA (embedded in teleport links) ======
+    const featureData = {
+      platform: {
+        title: 'Digital Platform Dashboard',
+        desc: 'A unified dashboard for managing all your healthcare data, appointments, and records in one place.',
+        details: ['Real-time patient data visualization', 'Appointment scheduling & reminders', 'Secure messaging with care team'],
+        action: 'Launch Dashboard →'
+      },
+      portal: {
+        title: 'Patient Portal',
+        desc: 'Access your medical records, test results, and communicate with your healthcare provider anytime.',
+        details: ['View lab results and reports', 'Request prescription refills', 'Update personal health information'],
+        action: 'Open Portal →'
+      },
+      diagnostics: {
+        title: 'Digital Diagnostics',
+        desc: 'AI-powered diagnostic tools for faster, more accurate detection of conditions from medical images.',
+        details: ['AI-assisted image analysis', 'Instant preliminary reports', 'Integration with lab systems'],
+        action: 'Explore Diagnostics →'
+      },
+      lab: {
+        title: 'Smart Laboratory',
+        desc: 'Automated lab workflows with real-time tracking of samples and results for faster turnaround.',
+        details: ['Sample tracking & status updates', 'Automated result generation', 'Quality control dashboards'],
+        action: 'View Lab →'
+      },
+      team: {
+        title: 'Expert Medical Team',
+        desc: 'Connect with our network of specialists across multiple disciplines for collaborative care.',
+        details: ['Specialist profiles & credentials', 'Direct messaging with doctors', 'Team-based care coordination'],
+        action: 'Meet the Team →'
+      },
+      coordination: {
+        title: 'Care Coordination',
+        desc: 'Streamlined workflows to ensure seamless communication between all members of your care team.',
+        details: ['Task assignment & tracking', 'Care plan management', 'Inter-department collaboration'],
+        action: 'View Coordination →'
+      },
+      pcc: {
+        title: 'Patient-Centered Care',
+        desc: 'Personalized care plans tailored to each patient\'s unique needs, preferences, and goals.',
+        details: ['Customizable care pathways', 'Patient preference tracking', 'Outcome monitoring & feedback'],
+        action: 'Explore PCC →'
+      },
+      telehealth: {
+        title: 'Telehealth Services',
+        desc: 'Virtual consultations and remote monitoring for convenient, accessible healthcare from anywhere.',
+        details: ['Video consultations', 'Remote vital sign monitoring', 'Secure virtual waiting room'],
+        action: 'Start Telehealth →'
+      },
+      mobile: {
+        title: 'Mobile App Interface',
+        desc: 'Access your health information on the go with our intuitive mobile application for iOS and Android.',
+        details: ['Push notifications for appointments', 'Mobile check-in', 'Health tracking & goals'],
+        action: 'Download App →'
+      }
+    };
+
+    const panel = document.getElementById('featurePanel');
+    const closePanelBtn = document.getElementById('closePanel');
+    const featureTitle = document.getElementById('featureTitle');
+    const featureDesc = document.getElementById('featureDescription');
+    const detail1 = document.getElementById('detail1');
+    const detail2 = document.getElementById('detail2');
+    const detail3 = document.getElementById('detail3');
+    const featureAction = document.getElementById('featureAction');
+
+    // Teleport click handlers using event delegation
+    document.querySelector('#galleryGrid').addEventListener('click', function(e) {
+      const link = e.target.closest('.teleport-link');
+      if (!link) return;
+      e.preventDefault();
+      const target = link.getAttribute('data-target');
+      const data = featureData[target];
+      if (!data) return;
+      featureTitle.textContent = data.title;
+      featureDesc.textContent = data.desc;
+      if (data.details.length >= 3) {
+        detail1.textContent = data.details[0];
+        detail2.textContent = data.details[1];
+        detail3.textContent = data.details[2];
+      }
+      featureAction.textContent = data.action;
+      featureAction.href = '#';
+      panel.classList.add('active');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Close panel
+    closePanelBtn.addEventListener('click', function() {
+      panel.classList.remove('active');
+    });
+
+    // APPOINTMENT FORM
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('aptName').value.trim();
+      const email = document.getElementById('aptEmail').value.trim();
+      const feedback = document.getElementById('aptFeedback');
+      if (!name || !email || !email.includes('@')) {
+        feedback.innerHTML = '<div class="alert alert-danger rounded-4">Please provide a valid name and email.</div>';
+        return;
+      }
+      feedback.innerHTML = '<div class="alert alert-success rounded-4">✅ Appointment confirmed! We\'ll contact you shortly.</div>';
+      this.reset();
+      setTimeout(() => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+        if (modal) modal.hide();
+        feedback.innerHTML = '';
+      }, 2500);
+    });
+
+    document.getElementById('appointmentModal').addEventListener('hidden.bs.modal', function() {
+      document.getElementById('aptFeedback').innerHTML = '';
+    });
+  })();
+</script>
+</body>
+</html>

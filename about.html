@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Plus · About</title>
+  <!-- Bootstrap 5 + Icons + Google Font (Inter) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f6f9fc; transition: background 0.2s; }
+    .card-modern { border: none; border-radius: 28px; background: rgba(255,255,255,0.75); backdrop-filter: blur(2px); box-shadow: 0 20px 40px -12px rgba(0,20,40,0.08); transition: all 0.25s; }
+    .card-modern:hover { transform: translateY(-6px); box-shadow: 0 28px 48px -16px rgba(0,40,70,0.12); }
+    .navbar-blur { background: rgba(10, 30, 45, 0.85) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .btn-soft { background: white; color: #0b2a40; border-radius: 60px; padding: 14px 40px; font-weight: 600; transition: 0.2s; border: none; }
+    .btn-soft:hover { background: #eef5fa; transform: scale(1.02); color: #0b2a40; }
+    .doctor-img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid white; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
+    .back-to-top { position: fixed; bottom: 28px; right: 28px; background: #0b2a40; color: white; width: 52px; height: 52px; border-radius: 60px; border: none; font-size: 1.8rem; box-shadow: 0 12px 28px rgba(0,0,0,0.12); z-index: 999; transition: 0.2s; }
+    .back-to-top:hover { background: #1a4f6e; transform: scale(1.04); }
+    .theme-toggle { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: white; border-radius: 60px; padding: 6px 18px; font-weight: 500; transition: 0.2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,0.15); }
+    footer { background: #0b1e2b; border-top: 1px solid rgba(255,255,255,0.04); }
+    footer a { color: #b0cfe0; text-decoration: none; transition: 0.15s; }
+    footer a:hover { color: white; text-decoration: underline; }
+    [data-bs-theme="dark"] body { background: #111d28; color: #dde9f2; }
+    [data-bs-theme="dark"] .card-modern { background: rgba(25, 40, 55, 0.8); backdrop-filter: blur(4px); color: #e3edf5; }
+    [data-bs-theme="dark"] .hero-gradient { background: linear-gradient(145deg, #0a1f2d 0%, #123b50 100%); }
+    [data-bs-theme="dark"] .btn-soft { background: #dce7f0; color: #0b2a40; }
+    .navbar-nav .nav-link.active { font-weight: 600; color: #6ab0e6 !important; }
+    /* appointment form modal style */
+    .modal-content { border-radius: 28px; border: none; }
+    .form-control, .form-select { border-radius: 16px; padding: 12px 18px; }
+    .form-control:focus, .form-select:focus { box-shadow: 0 0 0 3px rgba(11, 42, 64, 0.15); border-color: #0b2a40; }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-blur sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">
+      <i class="bi bi-heart-pulse-fill me-2 text-primary" style="color:#6ab0e6 !important;"></i>MediCare Plus
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-1"><button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-stars me-1"></i>Theme</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== ABOUT PAGE CONTENT ====== -->
+<section class="container my-5">
+  <div class="text-center mb-5">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2">who we are</span>
+    <h2 class="fw-bold mt-2">About Us</h2>
+    <p class="text-secondary opacity-75" style="max-width: 600px; margin: 0 auto;">Learn more about our clinic, our mission, and the team behind your care.</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card-modern p-4 h-100">
+        <h4><i class="bi bi-hospital me-2 text-primary"></i>Clinic Introduction</h4><br>
+        <img src="images/clinicintro.jpg" width="95%" height="200px" alt="slide 3"><br><br>
+        <p class="opacity-75">MediCare Plus Clinic has been serving the community with excellence for over a decade. Our patient-first approach ensures you receive the best care in a warm and welcoming environment.</p>
+        <a href="services.html" class="fw-semibold text-decoration-none">Explore our services →</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card-modern p-4 h-100">
+        <h4><i class="bi bi-bullseye me-2 text-primary"></i>Mission & Vision</h4><br>
+        <img src="images/mission.jpg" width="95%" height="200px" alt="slide 3"><br><br>
+        <p class="opacity-75"><strong>Mission:</strong> To provide accessible, high-quality healthcare to every individual.<br><strong>Vision:</strong> A healthier community through innovation, compassion, and excellence.</p>
+        <a href="contact.html" class="fw-semibold text-decoration-none">Join our mission →</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card-modern p-4 h-100">
+        <h4><i class="bi bi-check-circle me-2 text-primary"></i>Why Choose Us</h4><br>
+        <img src="images/choose.jpg" width="95%" height="200px" alt="slide 3"><br><br>
+        <ul class="opacity-75">
+          <li>Experienced specialists across multiple disciplines</li>
+          <li>State-of-the-art diagnostic and treatment equipment</li>
+          <li>Compassionate, patient-centered care</li>
+          <li>Convenient location with flexible hours</li>
+        </ul>
+        <a href="gallery.html" class="fw-semibold text-decoration-none">See our facilities →</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card-modern p-4 h-100">
+        <h4><i class="bi bi-clock me-2 text-primary"></i>Our History</h4><br>
+        <img src="images/history.jpg" width="95%" height="200px" alt="slide 3"><br><br>
+        <p class="opacity-75">Founded in 2010, we started as a small family clinic with a single doctor. Today, we are a full-service medical center trusted by thousands of patients, with a team of dedicated professionals committed to your well-being.</p>
+        <a href="index.html#testimonials" class="fw-semibold text-decoration-none">Read patient stories →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DOCTORS (generic titles) with Appointment Modal trigger ====== -->
+<section class="container my-5">
+  <div class="text-center mb-5">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2">team</span>
+    <h2 class="fw-bold mt-2">Our Medical Team</h2>
+    <p class="text-secondary opacity-75">Meet our experienced and compassionate healthcare professionals.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card-modern p-4 text-center">
+        <img src="images/general.jpg" class="doctor-img" alt="General Physician" />
+        <h5 class="mt-3 fw-bold">General Physician</h5>
+        <p class="opacity-75">Primary care & family medicine</p>
+        <button class="btn btn-outline-dark btn-sm rounded-pill px-4 mt-2" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book appointment</button>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-modern p-4 text-center">
+        <img src="images/cardio.jpg" class="doctor-img" alt="Cardiologist" />
+        <h5 class="mt-3 fw-bold">Cardiologist</h5>
+        <p class="opacity-75">Heart health & vascular care</p>
+        <button class="btn btn-outline-dark btn-sm rounded-pill px-4 mt-2" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book appointment</button>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-modern p-4 text-center">
+        <img src="images/pediatrics.jpg" class="doctor-img" alt="Pediatrician" />
+        <h5 class="mt-3 fw-bold">Pediatrician</h5>
+        <p class="opacity-75">Child & adolescent health</p>
+        <button class="btn btn-outline-dark btn-sm rounded-pill px-4 mt-2" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== APPOINTMENT MODAL (Form) ====== -->
+<div class="modal fade" id="appointmentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 p-md-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2 text-primary"></i>Book an Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="aptName" placeholder="John Doe" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control" id="aptEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" id="aptPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <select class="form-select" id="aptDept">
+              <option value="General Consultation">General Consultation</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Emergency Care">Emergency Care</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Preferred Date</label>
+            <input type="date" class="form-control" id="aptDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Additional Notes</label>
+            <textarea class="form-control" id="aptNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+          <div id="aptFeedback" class="mt-2"></div>
+          <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-2" style="background:#0b2a40; border:none;">
+            <i class="bi bi-check2-circle me-2"></i>Confirm Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold"><i class="bi bi-heart-pulse-fill text-primary me-2"></i>MediCare Plus</h5>
+        <p class="opacity-75">Caring for Life, Every Day</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <a href="index.html">Home</a><br />
+        <a href="about.html">About</a><br />
+        <a href="services.html">Services</a><br />
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-md-4">
+        <h6>Follow Us</h6>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+    <hr class="bg-secondary opacity-25" />
+    <p class="text-center opacity-50 small">© 2026 MediCare Plus Clinic. All rights reserved. <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ====== BACK TO TOP ====== -->
+<button class="back-to-top" id="backToTop"><i class="bi bi-chevron-up"></i></button>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    // BACK TO TOP
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 280 ? 'flex' : 'none'; });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // DARK/LIGHT TOGGLE
+    const toggleBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme') || 'light';
+    if (stored === 'dark') document.documentElement.setAttribute('data-bs-theme', 'dark');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+      toggleBtn.innerHTML = next === 'dark' ? '<i class="bi bi-sun me-1"></i>Theme' : '<i class="bi bi-moon-stars me-1"></i>Theme';
+    });
+
+    // APPOINTMENT FORM VALIDATION
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('aptName').value.trim();
+      const email = document.getElementById('aptEmail').value.trim();
+      const feedback = document.getElementById('aptFeedback');
+      if (!name || !email || !email.includes('@')) {
+        feedback.innerHTML = '<div class="alert alert-danger rounded-4">Please provide a valid name and email.</div>';
+        return;
+      }
+      feedback.innerHTML = '<div class="alert alert-success rounded-4">✅ Appointment confirmed! We\'ll contact you shortly.</div>';
+      this.reset();
+      // close modal after 2.5s
+      setTimeout(() => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+        if (modal) modal.hide();
+        feedback.innerHTML = '';
+      }, 2500);
+    });
+
+    // Reset feedback when modal is hidden
+    document.getElementById('appointmentModal').addEventListener('hidden.bs.modal', function() {
+      document.getElementById('aptFeedback').innerHTML = '';
+    });
+  })();
+</script>
+</body>
+</html>

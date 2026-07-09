@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Plus · FAQ</title>
+  <!-- Bootstrap 5 + Icons + Google Font (Inter) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f6f9fc; transition: background 0.2s; }
+    .navbar-blur { background: rgba(10, 30, 45, 0.85) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .back-to-top { position: fixed; bottom: 28px; right: 28px; background: #0b2a40; color: white; width: 52px; height: 52px; border-radius: 60px; border: none; font-size: 1.8rem; box-shadow: 0 12px 28px rgba(0,0,0,0.12); z-index: 999; transition: 0.2s; }
+    .back-to-top:hover { background: #1a4f6e; transform: scale(1.04); }
+    .theme-toggle { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: white; border-radius: 60px; padding: 6px 18px; font-weight: 500; transition: 0.2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,0.15); }
+    footer { background: #0b1e2b; border-top: 1px solid rgba(255,255,255,0.04); }
+    footer a { color: #b0cfe0; text-decoration: none; transition: 0.15s; }
+    footer a:hover { color: white; text-decoration: underline; }
+    [data-bs-theme="dark"] body { background: #111d28; color: #dde9f2; }
+    .navbar-nav .nav-link.active { font-weight: 600; color: #6ab0e6 !important; }
+    /* FAQ accordion styling */
+    .faq-accordion .accordion-item {
+      border: none;
+      margin-bottom: 12px;
+      border-radius: 20px !important;
+      overflow: hidden;
+      background: transparent;
+    }
+    .faq-accordion .accordion-button {
+      border-radius: 20px !important;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      padding: 18px 24px;
+      font-weight: 600;
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: 0.2s;
+    }
+    .faq-accordion .accordion-button:not(.collapsed) {
+      background: #eaf1f8;
+      color: #0b2a40;
+      border-color: #dce7f0;
+    }
+    .faq-accordion .accordion-button:focus {
+      box-shadow: none;
+      border-color: #b0cfe0;
+    }
+    .faq-accordion .accordion-body {
+      padding: 20px 24px 24px;
+      background: white;
+      border-radius: 0 0 20px 20px;
+      border-left: 1px solid rgba(0,0,0,0.04);
+      border-right: 1px solid rgba(0,0,0,0.04);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      color: #1f3b4f;
+    }
+    [data-bs-theme="dark"] .faq-accordion .accordion-button {
+      background: #1c3140;
+      color: #dde9f2;
+      border-color: rgba(255,255,255,0.06);
+    }
+    [data-bs-theme="dark"] .faq-accordion .accordion-button:not(.collapsed) {
+      background: #234a60;
+      color: white;
+      border-color: #2a5a7a;
+    }
+    [data-bs-theme="dark"] .faq-accordion .accordion-body {
+      background: #1c3140;
+      color: #dde9f2;
+      border-color: rgba(255,255,255,0.06);
+    }
+    .faq-search-box {
+      border-radius: 60px;
+      padding: 14px 24px;
+      border: 2px solid #eaf1f8;
+      transition: 0.2s;
+      background: white;
+    }
+    .faq-search-box:focus {
+      border-color: #0b2a40;
+      box-shadow: 0 0 0 3px rgba(11,42,64,0.08);
+    }
+    [data-bs-theme="dark"] .faq-search-box {
+      background: #1c3140;
+      border-color: #2a4a60;
+      color: white;
+    }
+    [data-bs-theme="dark"] .faq-search-box:focus {
+      border-color: #6ab0e6;
+      box-shadow: 0 0 0 3px rgba(106,176,230,0.15);
+    }
+    .faq-search-box::placeholder {
+      color: #8899aa;
+    }
+    [data-bs-theme="dark"] .faq-search-box::placeholder {
+      color: #6a8aaa;
+    }
+    /* appointment modal */
+    .modal-content { border-radius: 28px; border: none; }
+    .form-control, .form-select { border-radius: 16px; padding: 12px 18px; }
+    .form-control:focus, .form-select:focus { box-shadow: 0 0 0 3px rgba(11, 42, 64, 0.15); border-color: #0b2a40; }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-blur sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-heart-pulse-fill me-2 text-primary" style="color:#6ab0e6 !important;"></i>MediCare Plus
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-1"><button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-stars me-1"></i>Theme</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== FAQ PAGE CONTENT ====== -->
+<section class="container my-5">
+  <div class="text-center mb-5">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2">questions & answers</span>
+    <h2 class="fw-bold mt-2">Frequently Asked Questions</h2>
+    <p class="text-secondary opacity-75" style="max-width: 600px; margin: 0 auto;">Find answers to the most common questions about our services, appointments, and more.</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-6">
+      <div class="input-group">
+        <span class="input-group-text bg-transparent border-0 pe-0"><i class="bi bi-search text-secondary"></i></span>
+        <input type="text" class="form-control faq-search-box border-0" id="faqSearch" placeholder="Search questions..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Accordion -->
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="accordion faq-accordion" id="faqAccordion">
+        <!-- Q1 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+              <i class="bi bi-question-circle me-3 text-primary"></i> Do I need an appointment?
+            </button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Appointments are recommended to ensure you get dedicated time with our doctors, but walk-ins are also accepted. For emergencies, please visit our 24/7 emergency care unit directly.</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+              <i class="bi bi-question-circle me-3 text-primary"></i> What insurance plans do you accept?
+            </button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">We accept most major insurance providers including Blue Cross, Aetna, Cigna, UnitedHealthcare, and Medicare. Please contact our billing department for specific plan verification.</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+              <i class="bi bi-question-circle me-3 text-primary"></i> Are emergency services available?
+            </button>
+          </h2>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, our emergency department is open 24 hours a day, 7 days a week, 365 days a year. We have a dedicated team of emergency physicians and nurses ready to assist with any urgent medical needs.</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+              <i class="bi bi-question-circle me-3 text-primary"></i> How can I book an appointment?
+            </button>
+          </h2>
+          <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">You can book an appointment through our online portal, by calling our reception desk, or by using the appointment form on our Contact page. We recommend booking at least 2-3 days in advance for routine visits.</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q5">
+              <i class="bi bi-question-circle me-3 text-primary"></i> Do you provide laboratory services?
+            </button>
+          </h2>
+          <div id="q5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, we offer a full range of diagnostic laboratory services including blood tests, urinalysis, pathology, and imaging support. Most results are available within 24-48 hours.</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q6">
+              <i class="bi bi-question-circle me-3 text-primary"></i> What are your operating hours?
+            </button>
+          </h2>
+          <div id="q6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Our regular clinic hours are Monday to Friday from 8:00 AM to 8:00 PM, and Saturdays from 9:00 AM to 5:00 PM. The emergency department is open 24/7. Laboratory services are available from 7:00 AM to 7:00 PM weekdays.</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q7">
+              <i class="bi bi-question-circle me-3 text-primary"></i> Can I get a prescription refill online?
+            </button>
+          </h2>
+          <div id="q7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Yes, registered patients can request prescription refills through our patient portal. Please allow 24-48 hours for processing. For controlled substances, a doctor's visit may be required.</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q8">
+              <i class="bi bi-question-circle me-3 text-primary"></i> Do you offer telehealth consultations?
+            </button>
+          </h2>
+          <div id="q8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Absolutely! We offer virtual consultations for non-emergency visits. You can schedule a telehealth appointment through our online portal or by calling our office. A secure video link will be sent to you before the appointment.</div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q9">
+              <i class="bi bi-question-circle me-3 text-primary"></i> What should I bring to my appointment?
+            </button>
+          </h2>
+          <div id="q9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Please bring your insurance card, a valid photo ID, list of current medications, and any relevant medical records or test results from other providers. For first-time visits, arrive 15 minutes early to complete registration.</div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q10">
+              <i class="bi bi-question-circle me-3 text-primary"></i> How do I access my medical records?
+            </button>
+          </h2>
+          <div id="q10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">You can access your medical records anytime through our secure patient portal. You can also request physical copies at our medical records office (allow 5-7 business days for processing).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Still have questions? -->
+  <div class="text-center mt-5">
+    <div class="card-modern p-4" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(2px); border-radius: 28px; border: 1px solid rgba(0,0,0,0.04);">
+      <h5 class="fw-bold"><i class="bi bi-chat-dots text-primary me-2"></i>Still have questions?</h5>
+      <p class="text-secondary opacity-75">Can't find the answer you're looking for? Our team is here to help.</p>
+      <button class="btn btn-dark rounded-pill px-4 py-2" style="background:#0b2a40; border:none;" data-bs-toggle="modal" data-bs-target="#appointmentModal">Contact Us</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== APPOINTMENT MODAL (Form) ====== -->
+<div class="modal fade" id="appointmentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 p-md-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2 text-primary"></i>Book an Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="aptName" placeholder="John Doe" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control" id="aptEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" id="aptPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <select class="form-select" id="aptDept">
+              <option value="General Consultation">General Consultation</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Emergency Care">Emergency Care</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Preferred Date</label>
+            <input type="date" class="form-control" id="aptDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Additional Notes</label>
+            <textarea class="form-control" id="aptNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+          <div id="aptFeedback" class="mt-2"></div>
+          <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-2" style="background:#0b2a40; border:none;">
+            <i class="bi bi-check2-circle me-2"></i>Confirm Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold"><i class="bi bi-heart-pulse-fill text-primary me-2"></i>MediCare Plus</h5>
+        <p class="opacity-75">Caring for Life, Every Day</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <a href="#">Home</a><br /><a href="#">About</a><br /><a href="#">Services</a><br /><a href="#">Contact</a>
+      </div>
+      <div class="col-md-4">
+        <h6>Follow Us</h6>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+    <hr class="bg-secondary opacity-25" />
+    <p class="text-center opacity-50 small">© 2026 MediCare Plus Clinic. All rights reserved. <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ====== BACK TO TOP ====== -->
+<button class="back-to-top" id="backToTop"><i class="bi bi-chevron-up"></i></button>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    // BACK TO TOP
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 280 ? 'flex' : 'none'; });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // DARK/LIGHT TOGGLE
+    const toggleBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme') || 'light';
+    if (stored === 'dark') document.documentElement.setAttribute('data-bs-theme', 'dark');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+      toggleBtn.innerHTML = next === 'dark' ? '<i class="bi bi-sun me-1"></i>Theme' : '<i class="bi bi-moon-stars me-1"></i>Theme';
+    });
+
+    // FAQ SEARCH FILTER
+    const searchInput = document.getElementById('faqSearch');
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    searchInput.addEventListener('keyup', function() {
+      const query = this.value.toLowerCase().trim();
+      accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-button');
+        const body = item.querySelector('.accordion-body');
+        const text = (header.textContent + ' ' + body.textContent).toLowerCase();
+        if (query === '' || text.includes(query)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+
+    // APPOINTMENT FORM
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('aptName').value.trim();
+      const email = document.getElementById('aptEmail').value.trim();
+      const feedback = document.getElementById('aptFeedback');
+      if (!name || !email || !email.includes('@')) {
+        feedback.innerHTML = '<div class="alert alert-danger rounded-4">Please provide a valid name and email.</div>';
+        return;
+      }
+      feedback.innerHTML = '<div class="alert alert-success rounded-4">✅ Appointment confirmed! We\'ll contact you shortly.</div>';
+      this.reset();
+      setTimeout(() => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+        if (modal) modal.hide();
+        feedback.innerHTML = '';
+      }, 2500);
+    });
+
+    document.getElementById('appointmentModal').addEventListener('hidden.bs.modal', function() {
+      document.getElementById('aptFeedback').innerHTML = '';
+    });
+  })();
+</script>
+</body>
+</html>

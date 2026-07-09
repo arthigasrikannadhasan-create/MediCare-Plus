@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Plus · Contact</title>
+  <!-- Bootstrap 5 + Icons + Google Font (Inter) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #f6f9fc; transition: background 0.2s; }
+    .navbar-blur { background: rgba(10, 30, 45, 0.85) !important; backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .back-to-top { position: fixed; bottom: 28px; right: 28px; background: #0b2a40; color: white; width: 52px; height: 52px; border-radius: 60px; border: none; font-size: 1.8rem; box-shadow: 0 12px 28px rgba(0,0,0,0.12); z-index: 999; transition: 0.2s; }
+    .back-to-top:hover { background: #1a4f6e; transform: scale(1.04); }
+    .theme-toggle { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); color: white; border-radius: 60px; padding: 6px 18px; font-weight: 500; transition: 0.2s; }
+    .theme-toggle:hover { background: rgba(255,255,255,0.15); }
+    footer { background: #0b1e2b; border-top: 1px solid rgba(255,255,255,0.04); }
+    footer a { color: #b0cfe0; text-decoration: none; transition: 0.15s; }
+    footer a:hover { color: white; text-decoration: underline; }
+    [data-bs-theme="dark"] body { background: #111d28; color: #dde9f2; }
+    .navbar-nav .nav-link.active { font-weight: 600; color: #6ab0e6 !important; }
+    /* contact card */
+    .contact-card {
+      border: none;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.08);
+      transition: all 0.25s;
+      padding: 28px;
+    }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: 0 28px 48px -16px rgba(0,40,70,0.12); }
+    [data-bs-theme="dark"] .contact-card {
+      background: rgba(25, 40, 55, 0.8);
+      backdrop-filter: blur(4px);
+      color: #e3edf5;
+    }
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(11,42,64,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #0b2a40;
+    }
+    [data-bs-theme="dark"] .contact-icon {
+      background: rgba(255,255,255,0.06);
+      color: #8fc1e0;
+    }
+    .form-control, .form-select {
+      border-radius: 16px;
+      padding: 14px 20px;
+      border: 2px solid #eaf1f8;
+      transition: 0.2s;
+      background: white;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #0b2a40;
+      box-shadow: 0 0 0 3px rgba(11,42,64,0.08);
+    }
+    [data-bs-theme="dark"] .form-control,
+    [data-bs-theme="dark"] .form-select {
+      background: #1c3140;
+      border-color: #2a4a60;
+      color: white;
+    }
+    [data-bs-theme="dark"] .form-control:focus,
+    [data-bs-theme="dark"] .form-select:focus {
+      border-color: #6ab0e6;
+      box-shadow: 0 0 0 3px rgba(106,176,230,0.15);
+    }
+    .form-control::placeholder {
+      color: #8899aa;
+    }
+    [data-bs-theme="dark"] .form-control::placeholder {
+      color: #6a8aaa;
+    }
+    .map-placeholder {
+      background: #dce7f0;
+      border-radius: 24px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a4f6e;
+      font-weight: 500;
+      overflow: hidden;
+    }
+    [data-bs-theme="dark"] .map-placeholder {
+      background: #1c3140;
+      color: #8fc1e0;
+    }
+    .btn-primary-custom {
+      background: #0b2a40;
+      border: none;
+      border-radius: 60px;
+      padding: 14px 40px;
+      font-weight: 600;
+      color: white;
+      transition: 0.2s;
+    }
+    .btn-primary-custom:hover {
+      background: #1a4f6e;
+      transform: scale(1.02);
+      color: white;
+    }
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 60px;
+      background: rgba(11,42,64,0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #0b2a40;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .social-icon:hover {
+      background: #0b2a40;
+      color: white;
+      transform: translateY(-3px);
+    }
+    [data-bs-theme="dark"] .social-icon {
+      background: rgba(255,255,255,0.06);
+      color: #8fc1e0;
+    }
+    [data-bs-theme="dark"] .social-icon:hover {
+      background: #2a5a7a;
+      color: white;
+    }
+    /* appointment modal */
+    .modal-content { border-radius: 28px; border: none; }
+  </style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-blur sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-heart-pulse-fill me-2 text-primary" style="color:#6ab0e6 !important;"></i>MediCare Plus
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-1"><button class="theme-toggle" id="themeToggle"><i class="bi bi-moon-stars me-1"></i>Theme</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== CONTACT PAGE CONTENT ====== -->
+<section class="container my-5">
+  <div class="text-center mb-5">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-4 py-2">get in touch</span>
+    <h2 class="fw-bold mt-2">Contact Us</h2>
+    <p class="text-secondary opacity-75" style="max-width: 600px; margin: 0 auto;">We're here to help. Reach out to us for appointments, inquiries, or any assistance you need.</p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Contact Form -->
+    <div class="col-lg-7">
+      <div class="contact-card">
+        <h5 class="fw-bold mb-4"><i class="bi bi-envelope me-2 text-primary"></i>Send us a message</h5>
+        <form id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Full Name</label>
+              <input type="text" class="form-control" id="cName" placeholder="John Doe" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="cEmail" placeholder="john@example.com" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <input type="tel" class="form-control" id="cPhone" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Department</label>
+              <select class="form-select" id="cDept">
+                <option value="General Consultation">General Consultation</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Vaccination">Vaccination</option>
+                <option value="Emergency Care">Emergency Care</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Message</label>
+              <textarea class="form-control" id="cMsg" rows="4" placeholder="How can we help you?"></textarea>
+            </div>
+            <div class="col-12">
+              <div id="formFeedback" class="mt-2"></div>
+              <button type="submit" class="btn btn-primary-custom w-100">
+                <i class="bi bi-send me-2"></i>Send Message
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Info + Map -->
+    <div class="col-lg-5">
+      <div class="contact-card h-100">
+        <h5 class="fw-bold mb-4"><i class="bi bi-info-circle me-2 text-primary"></i>Contact Information</h5>
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="contact-icon me-3"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <p class="fw-semibold mb-0">Address</p>
+            <p class="text-secondary opacity-75 mb-0">123 Health Avenue, Wellness City, WC 12345</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="contact-icon me-3"><i class="bi bi-telephone"></i></div>
+          <div>
+            <p class="fw-semibold mb-0">Phone</p>
+            <p class="text-secondary opacity-75 mb-0"><a href="tel:+15551234567" class="text-decoration-none text-secondary">+1 (555) 123-4567</a></p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="contact-icon me-3"><i class="bi bi-envelope"></i></div>
+          <div>
+            <p class="fw-semibold mb-0">Email</p>
+            <p class="text-secondary opacity-75 mb-0"><a href="mailto:info@medicareplus.com" class="text-decoration-none text-secondary">info@medicareplus.com</a></p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="contact-icon me-3"><i class="bi bi-clock"></i></div>
+          <div>
+            <p class="fw-semibold mb-0">Working Hours</p>
+            <p class="text-secondary opacity-75 mb-0">Mon–Fri: 8:00 AM – 8:00 PM<br />Sat: 9:00 AM – 5:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="mt-3">
+          <p class="fw-semibold mb-2">Follow Us</p>
+          <div>
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="mt-4">
+          <p class="fw-semibold mb-2"><i class="bi bi-map me-2"></i>Find us on the map</p>
+          <div class="map-placeholder">
+            <i class="bi bi-map fs-3 me-2"></i> Google Map (Interactive)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Contact Buttons -->
+  <div class="row g-3 mt-4">
+    <div class="col-md-4">
+      <div class="contact-card text-center p-3">
+        <i class="bi bi-telephone-inbound fs-2 text-primary"></i>
+        <h6 class="fw-bold mt-2">Call Us</h6>
+        <p class="text-secondary opacity-75 small">+1 (555) 123-4567</p>
+        <a href="tel:+15551234567" class="btn btn-outline-dark btn-sm rounded-pill px-4">Call Now</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="contact-card text-center p-3">
+        <i class="bi bi-envelope-paper fs-2 text-primary"></i>
+        <h6 class="fw-bold mt-2">Email Us</h6>
+        <p class="text-secondary opacity-75 small">info@medicareplus.com</p>
+        <a href="mailto:info@medicareplus.com" class="btn btn-outline-dark btn-sm rounded-pill px-4">Send Email</a>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="contact-card text-center p-3">
+        <i class="bi bi-calendar-check fs-2 text-primary"></i>
+        <h6 class="fw-bold mt-2">Book Appointment</h6>
+        <p class="text-secondary opacity-75 small">Schedule a visit online</p>
+        <button class="btn btn-outline-dark btn-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#appointmentModal">Book Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== APPOINTMENT MODAL (Form) ====== -->
+<div class="modal fade" id="appointmentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 p-md-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-calendar-check me-2 text-primary"></i>Book an Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="appointmentForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input type="text" class="form-control" id="aptName" placeholder="John Doe" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input type="email" class="form-control" id="aptEmail" placeholder="john@example.com" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control" id="aptPhone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <select class="form-select" id="aptDept">
+              <option value="General Consultation">General Consultation</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Vaccination">Vaccination</option>
+              <option value="Emergency Care">Emergency Care</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Preferred Date</label>
+            <input type="date" class="form-control" id="aptDate" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Additional Notes</label>
+            <textarea class="form-control" id="aptNotes" rows="2" placeholder="Any special requests..."></textarea>
+          </div>
+          <div id="aptFeedback" class="mt-2"></div>
+          <button type="submit" class="btn btn-primary-custom w-100">
+            <i class="bi bi-check2-circle me-2"></i>Confirm Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer class="text-white py-5 mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold"><i class="bi bi-heart-pulse-fill text-primary me-2"></i>MediCare Plus</h5>
+        <p class="opacity-75">Caring for Life, Every Day</p>
+      </div>
+      <div class="col-md-4">
+        <h6>Quick Links</h6>
+        <a href="#">Home</a><br /><a href="#">About</a><br /><a href="#">Services</a><br /><a href="#">Contact</a>
+      </div>
+      <div class="col-md-4">
+        <h6>Follow Us</h6>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="me-3 fs-5"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+    <hr class="bg-secondary opacity-25" />
+    <p class="text-center opacity-50 small">© 2026 MediCare Plus Clinic. All rights reserved. <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ====== BACK TO TOP ====== -->
+<button class="back-to-top" id="backToTop"><i class="bi bi-chevron-up"></i></button>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    // BACK TO TOP
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => { backBtn.style.display = window.scrollY > 280 ? 'flex' : 'none'; });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // DARK/LIGHT TOGGLE
+    const toggleBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme') || 'light';
+    if (stored === 'dark') document.documentElement.setAttribute('data-bs-theme', 'dark');
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+      toggleBtn.innerHTML = next === 'dark' ? '<i class="bi bi-sun me-1"></i>Theme' : '<i class="bi bi-moon-stars me-1"></i>Theme';
+    });
+
+    // CONTACT FORM VALIDATION
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const feedback = document.getElementById('formFeedback');
+      if (!name || !email || !email.includes('@')) {
+        feedback.innerHTML = '<div class="alert alert-danger rounded-4">Please provide a valid name and email.</div>';
+        return;
+      }
+      feedback.innerHTML = '<div class="alert alert-success rounded-4">✅ Message sent! We\'ll get back to you within 24 hours.</div>';
+      this.reset();
+      setTimeout(() => { feedback.innerHTML = ''; }, 5000);
+    });
+
+    // APPOINTMENT FORM
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('aptName').value.trim();
+      const email = document.getElementById('aptEmail').value.trim();
+      const feedback = document.getElementById('aptFeedback');
+      if (!name || !email || !email.includes('@')) {
+        feedback.innerHTML = '<div class="alert alert-danger rounded-4">Please provide a valid name and email.</div>';
+        return;
+      }
+      feedback.innerHTML = '<div class="alert alert-success rounded-4">✅ Appointment confirmed! We\'ll contact you shortly.</div>';
+      this.reset();
+      setTimeout(() => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('appointmentModal'));
+        if (modal) modal.hide();
+        feedback.innerHTML = '';
+      }, 2500);
+    });
+
+    document.getElementById('appointmentModal').addEventListener('hidden.bs.modal', function() {
+      document.getElementById('aptFeedback').innerHTML = '';
+    });
+  })();
+</script>
+</body>
+</html>
